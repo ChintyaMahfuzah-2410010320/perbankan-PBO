@@ -127,11 +127,18 @@ public class framekredit extends javax.swing.JFrame {
     private void btnsimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnsimpanActionPerformed
         perintah.simpanKredit(txtId.getText(), txtTanggal.getText(), txtJenis.getText(),
                 txtTotalCR.getText(), txtTotalBB.getText());
+
+        if (perintah.cekkredit == true) {
+            txtTanggal.setText(perintah.vartgl);
+            txtJenis.setText(perintah.varjenis);
+            txtTotalCR.setText(perintah.vartotalcr);
+            txtTotalBB.setText(perintah.vartotalbb);
+        }
     }//GEN-LAST:event_btnsimpanActionPerformed
 
     private void btnubahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnubahActionPerformed
-     perintah.ubahKredit(txtId.getText(), txtTanggal.getText(), txtJenis.getText(),
-            txtTotalCR.getText(), txtTotalBB.getText());
+        perintah.ubahKredit(txtId.getText(), txtTanggal.getText(), txtJenis.getText(),
+                txtTotalCR.getText(), txtTotalBB.getText());
     }//GEN-LAST:event_btnubahActionPerformed
 
     private void btnhapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnhapusActionPerformed

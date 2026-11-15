@@ -9,6 +9,8 @@ public class crud {
     private String username = "root";
     private String password = "";
     private String jdbcurl = "jdbc:mysql://localhost:3306/jasa_perbankan_2410010320";
+    public String vartgl, varjenis, vartotalcr, vartotalbb = null;
+    public boolean cekkredit = false;
 
     public crud() {
         try {
@@ -25,14 +27,27 @@ public class crud {
     public void simpanKredit(String id, String tgl, String jenis, String totalcr, String totalbb) {
         try {
             String sql = "insert into kredit (id_kredit, tgl_kredit, jenis_kredit, total_kreditcr, total_kreditbb) value (?, ?, ?, ?, ?)";
-            PreparedStatement ps = koneksiDB.prepareStatement(sql);
-            ps.setString(1, id);
-            ps.setString(2, tgl);
-            ps.setString(3, jenis);
-            ps.setString(4, totalcr);
-            ps.setString(5, totalbb);
-            ps.executeUpdate();
-            JOptionPane.showMessageDialog(null, "data berhasil disimpan");
+            String sqlcari = "select*from kredit where id_kredit=?";
+            PreparedStatement cari = koneksiDB.prepareStatement(sqlcari);
+            cari.setString(1, id);
+            ResultSet data = cari.executeQuery();
+            if (data.next()) {
+                JOptionPane.showMessageDialog(null, "duplikat id_kredit");
+                this.cekkredit = true;
+                this.vartgl = data.getString("tgl_kredit");
+                this.varjenis = data.getString("jenis_kredit");
+                this.vartotalcr = data.getString("total_kreditcr");
+                this.vartotalbb = data.getString("total_kreditbb");
+            } else {
+                PreparedStatement ps = koneksiDB.prepareStatement(sql);
+                ps.setString(1, id);
+                ps.setString(2, tgl);
+                ps.setString(3, jenis);
+                ps.setString(4, totalcr);
+                ps.setString(5, totalbb);
+                ps.executeUpdate();
+                JOptionPane.showMessageDialog(null, "data berhasil disimpan");
+            }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
         }
