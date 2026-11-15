@@ -13,6 +13,7 @@ public class framekreditbb extends javax.swing.JFrame {
         this.setLocationRelativeTo(null);
         perintah = new crud();
     }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -133,8 +134,14 @@ public class framekreditbb extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnsimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnsimpanActionPerformed
-       perintah.simpanKreditBB(txtIdBB.getText(), txtIdBB.getText(), txtTanggal.getText(),
+        perintah.simpanKreditBB(txtIdBB.getText(), txtIdBB.getText(), txtTanggal.getText(),
                 txtTotal.getText(), txtFile.getText());
+        if (perintah.cekbb == true) {
+            txtIdKredit.setText(perintah.varidkreditbb);
+            txtTanggal.setText(perintah.vartglbb);
+            txtTotal.setText(perintah.vartotalkreditbb);
+            txtFile.setText(perintah.varfilebb);
+        }
     }//GEN-LAST:event_btnsimpanActionPerformed
 
     private void btnubahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnubahActionPerformed

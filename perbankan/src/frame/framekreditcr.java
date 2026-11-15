@@ -13,7 +13,7 @@ public class framekreditcr extends javax.swing.JFrame {
         this.setLocationRelativeTo(null);
         perintah = new crud();
     }
-    
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -127,6 +127,13 @@ public class framekreditcr extends javax.swing.JFrame {
     private void btnsimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnsimpanActionPerformed
         perintah.simpanKreditCR(txtIdCR.getText(), txtIdKredit.getText(), txtTanggal.getText(),
                 txtTotal.getText(), txtFile.getText());
+
+        if (perintah.cekcr == true) {
+            txtIdKredit.setText(perintah.varidkreditcr);
+            txtTanggal.setText(perintah.vartglcr);
+            txtTotal.setText(perintah.vartotalkreditcr);
+            txtFile.setText(perintah.varfilecr);
+        }
     }//GEN-LAST:event_btnsimpanActionPerformed
 
     private void btnubahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnubahActionPerformed
@@ -135,7 +142,7 @@ public class framekreditcr extends javax.swing.JFrame {
     }//GEN-LAST:event_btnubahActionPerformed
 
     private void btnhapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnhapusActionPerformed
-         perintah.hapusKreditCR(txtIdCR.getText());
+        perintah.hapusKreditCR(txtIdCR.getText());
 
     }//GEN-LAST:event_btnhapusActionPerformed
 
@@ -164,7 +171,6 @@ public class framekreditcr extends javax.swing.JFrame {
 
         java.awt.EventQueue.invokeLater(() -> new framekreditcr().setVisible(true));
     }
-
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
