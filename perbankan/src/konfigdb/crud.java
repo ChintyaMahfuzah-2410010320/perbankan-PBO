@@ -11,6 +11,10 @@ public class crud {
     private String jdbcurl = "jdbc:mysql://localhost:3306/jasa_perbankan_2410010320";
     public String vartgl, varjenis, vartotalcr, vartotalbb = null;
     public boolean cekkredit = false;
+    public String varidkreditbb, vartglbb, vartotalkreditbb, varfilebb = null;
+    public boolean cekbb = false;
+    public String varidkreditcr, vartglcr, vartotalkreditcr, varfilecr = null;
+    public boolean cekcr = false;
 
     public crud() {
         try {
@@ -84,15 +88,29 @@ public class crud {
     // ===== tabel kredit_bb =====
     public void simpanKreditBB(String idbb, String idkredit, String tgl, String total, String file) {
         try {
+            this.cekbb = false;
             String sql = "insert into kredit_bb (id_kreditbb, id_kredit, tgl_kreditbb, total_kreditbb, file_kreditbb) value (?, ?, ?, ?, ?)";
-            PreparedStatement ps = koneksiDB.prepareStatement(sql);
-            ps.setString(1, idbb);
-            ps.setString(2, idkredit);
-            ps.setString(3, tgl);
-            ps.setString(4, total);
-            ps.setString(5, file);
-            ps.executeUpdate();
-            JOptionPane.showMessageDialog(null, "data berhasil disimpan");
+            String sqlcari = "select*from kredit_bb where id_kreditbb=?";
+            PreparedStatement cari = koneksiDB.prepareStatement(sqlcari);
+            cari.setString(1, idbb);
+            ResultSet data = cari.executeQuery();
+            if (data.next()) {
+                JOptionPane.showMessageDialog(null, "duplikat id_kreditbb");
+                this.cekbb = true;
+                this.varidkreditbb = data.getString("id_kredit");
+                this.vartglbb = data.getString("tgl_kreditbb");
+                this.vartotalkreditbb = data.getString("total_kreditbb");
+                this.varfilebb = data.getString("file_kreditbb");
+            } else {
+                PreparedStatement ps = koneksiDB.prepareStatement(sql);
+                ps.setString(1, idbb);
+                ps.setString(2, idkredit);
+                ps.setString(3, tgl);
+                ps.setString(4, total);
+                ps.setString(5, file);
+                ps.executeUpdate();
+                JOptionPane.showMessageDialog(null, "data berhasil disimpan");
+            }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
         }
@@ -129,15 +147,29 @@ public class crud {
     // ===== tabel kredit_cr =====
     public void simpanKreditCR(String idcr, String idkredit, String tgl, String total, String file) {
         try {
+            this.cekcr = false;
             String sql = "insert into kredit_cr (id_kreditcr, id_kredit, tgl_kreditcr, total_kreditcr, file_kreditcr) value (?, ?, ?, ?, ?)";
-            PreparedStatement ps = koneksiDB.prepareStatement(sql);
-            ps.setString(1, idcr);
-            ps.setString(2, idkredit);
-            ps.setString(3, tgl);
-            ps.setString(4, total);
-            ps.setString(5, file);
-            ps.executeUpdate();
-            JOptionPane.showMessageDialog(null, "data berhasil disimpan");
+            String sqlcari = "select*from kredit_cr where id_kreditcr=?";
+            PreparedStatement cari = koneksiDB.prepareStatement(sqlcari);
+            cari.setString(1, idcr);
+            ResultSet data = cari.executeQuery();
+            if (data.next()) {
+                JOptionPane.showMessageDialog(null, "duplikat id_kreditcr");
+                this.cekcr = true;
+                this.varidkreditcr = data.getString("id_kredit");
+                this.vartglcr = data.getString("tgl_kreditcr");
+                this.vartotalkreditcr = data.getString("total_kreditcr");
+                this.varfilecr = data.getString("file_kreditcr");
+            } else {
+                PreparedStatement ps = koneksiDB.prepareStatement(sql);
+                ps.setString(1, idcr);
+                ps.setString(2, idkredit);
+                ps.setString(3, tgl);
+                ps.setString(4, total);
+                ps.setString(5, file);
+                ps.executeUpdate();
+                JOptionPane.showMessageDialog(null, "data berhasil disimpan");
+            }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
         }
