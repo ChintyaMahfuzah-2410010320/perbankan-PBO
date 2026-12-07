@@ -1,6 +1,9 @@
 package frame;
 
 import konfigdb.crud;
+import java.sql.*;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 public class framekredit extends javax.swing.JFrame {
 
@@ -12,6 +15,76 @@ public class framekredit extends javax.swing.JFrame {
         initComponents();
         this.setLocationRelativeTo(null);
         perintah = new crud();
+        this.tampilDataKredit();
+    }
+
+    private void tampilDataKredit() {
+        try {
+            DefaultTableModel model = new DefaultTableModel();
+            model.addColumn("ID Kredit");
+            model.addColumn("Tanggal");
+            model.addColumn("Jenis Kredit");
+            model.addColumn("Total Kredit CR");
+            model.addColumn("Total Kredit BB");
+
+            Statement st = perintah.koneksiDB.createStatement();
+            ResultSet rs = st.executeQuery("select * from kredit order by id_kredit asc");
+            while (rs.next()) {
+                model.addRow(new Object[]{
+                    rs.getString("id_kredit"),
+                    rs.getString("tgl_kredit"),
+                    rs.getString("jenis_kredit"),
+                    rs.getString("total_kreditcr"),
+                    rs.getString("total_kreditbb")
+                });
+            }
+            tabelkredit.setModel(model);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.getMessage());
+        }
+    }
+
+    private boolean inputKosong() {
+        if (txtId.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(null, "ID kredit belum diisi");
+            txtId.requestFocus();
+            return true;
+        }
+        if (txtTanggal.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(null, "tanggal belum diisi");
+            txtTanggal.requestFocus();
+            return true;
+        }
+        if (txtJenis.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(null, "jenis kredit belum diisi");
+            txtJenis.requestFocus();
+            return true;
+        }
+        if (txtTotalCR.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(null, "total kredit CR belum diisi");
+            txtTotalCR.requestFocus();
+            return true;
+        }
+        if (txtTotalBB.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(null, "total kredit BB belum diisi");
+            txtTotalBB.requestFocus();
+            return true;
+        }
+        return false;
+    }
+
+    private void bersihForm() {
+        txtId.setText("");
+        txtTanggal.setText("");
+        txtJenis.setText("");
+        txtTotalCR.setText("");
+        txtTotalBB.setText("");
+        txtId.requestFocus();
+    }
+
+    private String sel(int baris, int kolom) {
+        Object v = tabelkredit.getValueAt(baris, kolom);
+        return v == null ? "" : v.toString();
     }
 
     /**
@@ -36,8 +109,10 @@ public class framekredit extends javax.swing.JFrame {
         jLabel5 = new javax.swing.JLabel();
         txtTotalBB = new javax.swing.JTextField();
         txtTotalCR = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tabelkredit = new javax.swing.JTable();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setText("ID Kredit");
 
@@ -59,6 +134,24 @@ public class framekredit extends javax.swing.JFrame {
         jLabel4.setText("Total Kredit CR");
 
         jLabel5.setText("Total Kredit BB");
+
+        tabelkredit.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        tabelkredit.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tabelkreditMouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(tabelkredit);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -86,9 +179,13 @@ public class framekredit extends javax.swing.JFrame {
                         .addComponent(btnsimpan)
                         .addGap(50, 50, 50)
                         .addComponent(btnubah)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 58, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 68, Short.MAX_VALUE)
                         .addComponent(btnhapus)))
                 .addGap(28, 28, 28))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 375, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -118,13 +215,18 @@ public class framekredit extends javax.swing.JFrame {
                     .addComponent(btnsimpan)
                     .addComponent(btnubah)
                     .addComponent(btnhapus))
-                .addContainerGap(25, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 402, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnsimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnsimpanActionPerformed
+        if (inputKosong()) {
+            return;
+        }
         perintah.simpanKredit(txtId.getText(), txtTanggal.getText(), txtJenis.getText(),
                 txtTotalCR.getText(), txtTotalBB.getText());
 
@@ -134,20 +236,43 @@ public class framekredit extends javax.swing.JFrame {
             txtTotalCR.setText(perintah.vartotalcr);
             txtTotalBB.setText(perintah.vartotalbb);
         }
+        tampilDataKredit();
     }//GEN-LAST:event_btnsimpanActionPerformed
 
     private void btnubahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnubahActionPerformed
+        if (inputKosong()) {
+            return;
+        }
         perintah.ubahKredit(txtId.getText(), txtTanggal.getText(), txtJenis.getText(),
                 txtTotalCR.getText(), txtTotalBB.getText());
+        tampilDataKredit();
     }//GEN-LAST:event_btnubahActionPerformed
 
     private void btnhapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnhapusActionPerformed
+        if (txtId.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(null, "pilih data di tabel terlebih dahulu");
+            return;
+        }
         perintah.hapusKredit(txtId.getText());
+        tampilDataKredit();
+        bersihForm();
     }//GEN-LAST:event_btnhapusActionPerformed
 
     private void txtTanggalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtTanggalActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtTanggalActionPerformed
+
+    private void tabelkreditMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tabelkreditMouseClicked
+        int i = tabelkredit.getSelectedRow();
+        if (i < 0) {
+            return;
+        }
+        txtId.setText(sel(i, 0));
+        txtTanggal.setText(sel(i, 1));
+        txtJenis.setText(sel(i, 2));
+        txtTotalCR.setText(sel(i, 3));
+        txtTotalBB.setText(sel(i, 4));
+    }//GEN-LAST:event_tabelkreditMouseClicked
 
     /**
      * @param args the command line arguments
@@ -175,6 +300,8 @@ public class framekredit extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable tabelkredit;
     private javax.swing.JTextField txtId;
     private javax.swing.JTextField txtJenis;
     private javax.swing.JTextField txtTanggal;
