@@ -5,7 +5,7 @@ import javax.swing.JOptionPane;
 
 public class crud {
 
-    private Connection koneksiDB;
+    public Connection koneksiDB;
     private String username = "root";
     private String password = "";
     private String jdbcurl = "jdbc:mysql://localhost:3306/jasa_perbankan_2410010320";
@@ -30,6 +30,7 @@ public class crud {
     // ===== tabel kredit =====
     public void simpanKredit(String id, String tgl, String jenis, String totalcr, String totalbb) {
         try {
+            this.cekkredit = false;
             String sql = "insert into kredit (id_kredit, tgl_kredit, jenis_kredit, total_kreditcr, total_kreditbb) value (?, ?, ?, ?, ?)";
             String sqlcari = "select*from kredit where id_kredit=?";
             PreparedStatement cari = koneksiDB.prepareStatement(sqlcari);
